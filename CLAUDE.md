@@ -21,7 +21,7 @@ A university NLP project by **Jana, Habiba and Nada**. **Deadline: 7 January 202
 - **Evaluate every model with `mi.common.evaluation.evaluate()`**, so the metrics JSON files and confusion matrices are consistent.
 - **Paths and settings come from `configs/config.yaml`** via `mi.common.path()` / `load_config()`. Never hard-code them.
 - **Never commit** data, model weights or Kaggle tokens. **Never push to `main`.** Work on the member's branch, then open a PR. Jana approves PRs from Habiba and Nada.
-- Commit messages use the form `module: what changed`. Clear notebook outputs before committing. Notebooks are named `<name>_<topic>.ipynb`.
+- Commit messages use the form `module: what changed`. Clear notebook outputs before committing. Notebooks are named by topic only (e.g. `eda.ipynb`), never with a person's name.
 
 ## Environment (Windows)
 - Use the project venv: `.venv\Scripts\python.exe`, or activate it first. On Jana's laptop, a bare `python` is the MSYS2 one (`C:\msys64`), which can't install the ML libraries, so don't use it.
