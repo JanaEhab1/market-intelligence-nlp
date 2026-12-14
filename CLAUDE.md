@@ -8,7 +8,7 @@ A university NLP project by **Jana, Habiba and Nada**. **Deadline: 7 January 202
 - **`CONTRACT.md` is binding.** It sets who owns which folders, the data contract, the `results/` hand-off formats, the git rules and the timeline. Never break it without the user agreeing.
 
 ## Course requirements (graded)
-- Use RNN / LSTM / GRU / HMM and/or Transformers.
+- Use **all** of RNN, LSTM, GRU, HMM and Transformer in the project (TA, 14 Dec). Each member owns two (CONTRACT.md §1).
 - Use a real dataset with a train/test split.
 - Evaluate with accuracy, a confusion matrix, etc.
 - Marks cover implementation, testing, documentation and the presentation.
@@ -27,7 +27,7 @@ A university NLP project by **Jana, Habiba and Nada**. **Deadline: 7 January 202
 - Use the project venv: `.venv\Scripts\python.exe`, or activate it first. On Jana's laptop, a bare `python` is the MSYS2 one (`C:\msys64`), which can't install the ML libraries, so don't use it.
 - `pip install -e .` makes `import mi` work. Run the tests with `.venv\Scripts\python.exe -m pytest -q`.
 - Run each stage as `python -m mi.<module>.<file>`, for example `python -m mi.sentiment.lstm`.
-- Heavy training (DistilBERT) runs on Google Colab with a GPU. Everything else runs locally.
+- Heavy training (e.g. the optional DistilBERT) runs on Google Colab with a GPU. Everything else runs locally.
 
 ## Data facts (after cleaning, see CONTRACT.md §2)
 - 146,675 unique reviews from 22 brands. Train 117,340 / test 29,335, stratified 80/20, seed 42.
