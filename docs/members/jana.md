@@ -17,7 +17,7 @@
 | 4 | **HMM** in `src/mi/sentiment/hmm.py` + metrics | 24 Dec | ✅ Done (14 Dec): test acc 0.784, macro-F1 0.639; trains in ~4 min |
 | 5 | `results/sentiment_predictions.csv` for **all** of `clean.csv`, using the best sentiment model | 24 Dec | ✅ Done (14 Dec) with the BiLSTM: `python -m mi.sentiment.predict`; redo if a better model comes |
 | 6 | **Keywords** per brand × sentiment in `src/mi/keywords/extract.py` → `results/keywords.json` | 24 Dec | ✅ Done (14 Dec): 15 + 15 phrases for all 22 brands; ~17 min on CPU |
-| 7 | Report sections: intro, dataset & cleaning, sentiment (table comparing RNN / LSTM / GRU / HMM), keywords | 28 Dec | ⬜ |
+| 7 | Report sections: intro, dataset & cleaning, sentiment (table comparing RNN / LSTM / GRU / HMM), keywords | 28 Dec | ✅ Written (14 Dec) in `docs/report/`; the GRU/RNN rows wait for Habiba and Nada |
 | — | *Optional:* **DistilBERT** fine-tune in `src/mi/sentiment/transformer.py` (Colab GPU), only if there's time | — | ⬜ optional |
 | 8 | Integration check with Habiba & Nada | 30 Dec | ⬜ |
 | 9 | Merge the final report in `docs/` | 4 Jan | ⬜ |
