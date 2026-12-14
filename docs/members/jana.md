@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 1 | Download data (Kaggle API), clean, stratified split, `sample.csv` | 16 Dec | ✅ Done (13 Dec): 146,675 reviews; the train/test leak from copied reviews is fixed |
 | 2 | EDA notebook `notebooks/jana_eda.ipynb` (class balance, review length, reviews per brand, rating per brand) | 16 Dec | ⬜ |
-| 3 | **BiLSTM baseline** in `src/mi/sentiment/lstm.py` + metrics | 20 Dec | ⬜ next |
+| 3 | **BiLSTM baseline** in `src/mi/sentiment/lstm.py` + metrics | 20 Dec | ✅ Trained (13 Dec): test acc 0.804, macro-F1 0.691 (neutral F1 0.37); 41 min on CPU. PR pending |
 | 4 | **DistilBERT** fine-tune in `src/mi/sentiment/transformer.py` (Colab GPU) + metrics | 24 Dec | ⬜ |
 | 5 | `results/sentiment_predictions.csv` for **all** of `clean.csv`, using the better model | 24 Dec | ⬜ |
 | 6 | **Keywords** per brand × sentiment in `src/mi/keywords/extract.py` → `results/keywords.json` | 24 Dec | ⬜ |
