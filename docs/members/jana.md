@@ -13,9 +13,9 @@
 |---|---|---|---|
 | 1 | Download data (Kaggle API), clean, stratified split, `sample.csv` | 16 Dec | ✅ Done (13 Dec): 146,675 reviews; the train/test leak from copied reviews is fixed |
 | 2 | EDA notebook `notebooks/eda.ipynb` (class balance, review length, reviews per brand, rating per brand) | 16 Dec | ✅ Done (14 Dec): 4 questions + summary table |
-| 3 | **LSTM**: BiLSTM in `src/mi/sentiment/lstm.py` + metrics | 20 Dec | ✅ Trained (13 Dec): test acc 0.804, macro-F1 0.691 (neutral F1 0.37); 41 min on CPU. PR #3 |
+| 3 | **LSTM**: BiLSTM in `src/mi/sentiment/lstm.py` + metrics | 20 Dec | ✅ Trained (13 Dec): test acc 0.804, macro-F1 0.691; with neutral scale 0.45 (chosen on validation, 14 Dec): acc 0.835, macro-F1 0.694. 41 min on CPU |
 | 4 | **HMM** in `src/mi/sentiment/hmm.py` + metrics | 24 Dec | ⬜ next |
-| 5 | `results/sentiment_predictions.csv` for **all** of `clean.csv`, using the best sentiment model | 24 Dec | ⬜ |
+| 5 | `results/sentiment_predictions.csv` for **all** of `clean.csv`, using the best sentiment model | 24 Dec | ✅ Done (14 Dec) with the BiLSTM: `python -m mi.sentiment.predict`; redo if a better model comes |
 | 6 | **Keywords** per brand × sentiment in `src/mi/keywords/extract.py` → `results/keywords.json` | 24 Dec | ⬜ |
 | 7 | Report sections: intro, dataset & cleaning, sentiment (table comparing RNN / LSTM / GRU / HMM), keywords | 28 Dec | ⬜ |
 | — | *Optional:* **DistilBERT** fine-tune in `src/mi/sentiment/transformer.py` (Colab GPU), only if there's time | — | ⬜ optional |
