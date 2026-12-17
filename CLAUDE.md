@@ -33,3 +33,11 @@ A university NLP project by **Jana, Habiba and Nada**. **Deadline: 7 January 202
 - 146,675 unique reviews from 22 brands. Train 117,340 / test 29,335, stratified 80/20, seed 42.
 - The labels come from the stars: 1–2 negative, 3 neutral, 4–5 positive. The split is imbalanced: ~64% positive, 27% negative, 9% neutral. Report **macro-F1** alongside accuracy.
 - Reviews have a median of 25 words; the 95th percentile is ~180 words.
+
+## Labelling agreement (Nada & Habiba, CONTRACT.md §3a)
+- Intent labels: `complaint, praise, suggestion, comparison, other`. Aspect labels: `battery, camera, screen, price, performance, delivery_seller, durability, other`. Both are in `schemas.py` (`INTENT_LABELS`, `ASPECT_LABELS`); never spell them differently.
+- Both hand-label the **same 250 reviews** (`sample.csv.sample(n=250, random_state=42)`, ids in `data/sample/label_ids_250.csv`), in two separate files: `intent_labeled.csv` (Nada) and `aspects_labeled.csv` (Habiba).
+- One label per review, the **dominant** one. A balanced praise/complaint mix is `complaint`; no dominant aspect is `other`.
+- Of the 250, **50 are dev** (to pick prompts/thresholds) and **200 are test** (final metrics only), split with seed 42.
+- The zero-shot intent model is `facebook/bart-large-mnli`. Evaluate locally on the 250; run it on all reviews on Colab GPU.
+- Git can't have both a `nada` branch and `nada/<task>` branches, so the member branches use the `nada/<task>` form only.
