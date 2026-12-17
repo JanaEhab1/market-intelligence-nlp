@@ -1,7 +1,7 @@
 # Jana: tasks and status
 
 **Role:** data owner (the team's blocker), **sentiment LSTM + HMM**, **keywords**, final report, submission.
-**Owns:** `src/mi/data/`, `src/mi/sentiment/` (except `gru.py` = Habiba, `rnn.py` = Nada), `src/mi/keywords/`, `notebooks/jana_*`, `tests/test_data.py`, `tests/test_sentiment.py`, `tests/test_keywords.py`.
+**Owns:** `src/mi/data/`, `src/mi/sentiment/` (except `gru.py` = Habiba, `rnn.py` = Nada), `src/mi/keywords/`, `notebooks/eda.ipynb`, `tests/test_data.py`, `tests/test_sentiment.py`, `tests/test_keywords.py`.
 **Also:** approves Habiba's and Nada's Pull Requests (she is the required reviewer via `.github/CODEOWNERS`).
 
 > Claude: keep the **Status** column up to date as tasks get done (this file is Jana's own, so you may edit it).
@@ -12,12 +12,12 @@
 | # | Task | Due | Status |
 |---|---|---|---|
 | 1 | Download data (Kaggle API), clean, stratified split, `sample.csv` | 16 Dec | ✅ Done (13 Dec): 146,675 reviews; the train/test leak from copied reviews is fixed |
-| 2 | EDA notebook `notebooks/jana_eda.ipynb` (class balance, review length, reviews per brand, rating per brand) | 16 Dec | ⬜ |
-| 3 | **LSTM**: BiLSTM in `src/mi/sentiment/lstm.py` + metrics | 20 Dec | ✅ Trained (13 Dec): test acc 0.804, macro-F1 0.691 (neutral F1 0.37); 41 min on CPU. PR #3 |
-| 4 | **HMM** in `src/mi/sentiment/hmm.py` + metrics | 24 Dec | ⬜ next |
-| 5 | `results/sentiment_predictions.csv` for **all** of `clean.csv`, using the best sentiment model | 24 Dec | ⬜ |
-| 6 | **Keywords** per brand × sentiment in `src/mi/keywords/extract.py` → `results/keywords.json` | 24 Dec | ⬜ |
-| 7 | Report sections: intro, dataset & cleaning, sentiment (table comparing RNN / LSTM / GRU / HMM), keywords | 28 Dec | ⬜ |
+| 2 | EDA notebook `notebooks/eda.ipynb` (class balance, review length, reviews per brand, rating per brand) | 16 Dec | ✅ Done (14 Dec): 4 questions + summary table |
+| 3 | **LSTM**: BiLSTM in `src/mi/sentiment/lstm.py` + metrics | 20 Dec | ✅ Trained (13 Dec): test acc 0.804, macro-F1 0.691; with neutral scale 0.45 (chosen on validation, 14 Dec): acc 0.835, macro-F1 0.694. 41 min on CPU |
+| 4 | **HMM** in `src/mi/sentiment/hmm.py` + metrics | 24 Dec | ✅ Done (14 Dec): test acc 0.784, macro-F1 0.639; trains in ~4 min |
+| 5 | `results/sentiment_predictions.csv` for **all** of `clean.csv`, using the best sentiment model | 24 Dec | ✅ Done (14 Dec) with the BiLSTM: `python -m mi.sentiment.predict`; redo if a better model comes |
+| 6 | **Keywords** per brand × sentiment in `src/mi/keywords/extract.py` → `results/keywords.json` | 24 Dec | ✅ Done (14 Dec): 15 + 15 phrases for all 22 brands; ~17 min on CPU |
+| 7 | Report sections: intro, dataset & cleaning, sentiment (table comparing RNN / LSTM / GRU / HMM), keywords | 28 Dec | ✅ Written (14 Dec) in `docs/report/`; the GRU/RNN rows wait for Habiba and Nada |
 | — | *Optional:* **DistilBERT** fine-tune in `src/mi/sentiment/transformer.py` (Colab GPU), only if there's time | — | ⬜ optional |
 | 8 | Integration check with Habiba & Nada | 30 Dec | ⬜ |
 | 9 | Merge the final report in `docs/` | 4 Jan | ⬜ |
@@ -51,7 +51,7 @@
 - `distilbert-base-uncased`, fine-tuned on `review_text`, max length ~256, 1–2 epochs, on a 50k-row subset, on Colab GPU. Evaluate with `model="distilbert"` on the full test set.
 
 ### 6. Keywords (`python -m mi.keywords.extract`)
-- **Methods.** KeyBERT as the main method, with TF-IDF as the baseline.
+- **Method.** KeyBERT-style with Sentence-BERT embeddings, scored by closeness to its own side minus closeness to the other side; Spanish reviews skipped. (TF-IDF baseline dropped.)
 - **Output.** For each brand, the top ~15 keywords from its positive reviews and from its negative reviews. The format, `{"<brand>": {"positive": [[kw, score], ...], "negative": [...]}}`, is defined in `keywords/extract.py`.
 - **Scale.** Sample per brand (e.g. up to 2,000 reviews) to keep it fast.
 
