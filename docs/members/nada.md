@@ -1,7 +1,7 @@
 # Nada: tasks and status
 
 **Role:** intent with a **zero-shot Transformer**, sentiment **RNN**, **Streamlit dashboard** + live demo, clean-clone run-through.
-**Owns:** `src/mi/intent/`, `src/mi/dashboard/`, `src/mi/sentiment/rnn.py`, `notebooks/rnn_colab.ipynb`, `notebooks/zeroshot_colab.ipynb`, `tests/test_intent.py`, `tests/test_sentiment_rnn.py`, `tests/test_dashboard.py`.
+**Owns:** `src/mi/intent/`, `src/mi/dashboard/`, `src/mi/sentiment/rnn.py`, `notebooks/rnn_colab.ipynb`, `notebooks/zeroshot_colab.ipynb`, `notebooks/zeroshot_kaggle.ipynb`, `docs/demo_script.md`, report §3.5.2, `05_intent.md`, §7.2, `tests/test_intent.py`, `tests/test_sentiment_rnn.py`, `tests/test_dashboard.py`.
 
 > Claude: keep the **Status** column up to date as tasks get done (this file is Nada's own, so you may edit it).
 > Work in small steps and explain what you do in simple terms. Nada has to present the code.
@@ -10,17 +10,17 @@
 
 | # | Task | Due | Status |
 |---|---|---|---|
-| 0 | Env (`.venv`), Kaggle login, `download_data.py` + `mi.data.preprocess` | 16 Dec | 🟨 `.venv` done (14 Dec); data still to download (needed only for local runs; Colab downloads its own) |
+| 0 | Env (`.venv`), Kaggle login, `download_data.py` + `mi.data.preprocess` | 16 Dec | 🟨 `.venv` done (14 Dec); `clean.csv` comes from the Kaggle notebook's `processed_data.zip` (no local token needed) |
 | 1 | Labelling agreement with Habiba (CONTRACT §3a), `label_ids_250.csv` | 16 Dec | ✅ Agreed with Habiba (14 Dec); ids generated |
-| 2 | Hand-label the shared 250 → `data/sample/intent_labeled.csv` | 20 Dec | ✅ 250 labelled (17 Dec): 169 complaint, 65 praise, 11 other, 3 comparison, 2 suggestion; not committed yet |
-| 3 | Zero-shot intent: first run on the 250 | 20 Dec | 🟨 code done + tested (14 Dec); run `--eval` once the labels exist |
-| 4 | **RNN** in `src/mi/sentiment/rnn.py` + `tests/test_sentiment_rnn.py` + metrics | 24 Dec | 🟨 code + tests done (14 Dec); full run on Colab: `notebooks/rnn_colab.ipynb` |
-| 5 | Zero-shot final metrics (200 test labels) + `results/intent_predictions.csv` for all reviews (Colab GPU) | 24 Dec | 🟨 code done; run `notebooks/zeroshot_colab.ipynb` |
+| 2 | Hand-label the shared 250 → `data/sample/intent_labeled.csv` | 20 Dec | ✅ 250 labelled and merged (17 Dec): 169 complaint, 65 praise, 11 other, 3 comparison, 2 suggestion |
+| 3 | Zero-shot intent: first run on the 250 | 20 Dec | ✅ v1 (17 Dec): test acc 0.625, macro-F1 0.313; v2 (17 Dec, independent scoring): acc 0.710, macro-F1 0.402 |
+| 4 | **RNN** in `src/mi/sentiment/rnn.py` + `tests/test_sentiment_rnn.py` + metrics | 24 Dec | ✅ Colab T4 (17 Dec): test acc 0.793, macro-F1 0.682 (best epoch 6/8) |
+| 5 | Zero-shot final metrics (200 test labels) + `results/intent_predictions.csv` for all reviews (GPU) | 24 Dec | 🟨 metrics ✅ on main; all-reviews run: Colab quota ran out, now `notebooks/zeroshot_kaggle.ipynb` on Kaggle GPU |
 | 6 | Dashboard on **mock** files, including the sentiment-model comparison page | 24 Dec | ✅ 6 pages render on mocks (14 Dec), `tests/test_dashboard.py` |
-| 7 | Dashboard on real data | 28 Dec | ⬜ |
-| 8 | Report + slides: intent and RNN sections | 30 Dec | ⬜ |
-| 9 | Integration check | 30 Dec | ⬜ |
-| 10 | Clean-clone run-through, demo script | 4 Jan | ⬜ |
+| 7 | Dashboard on real data | 28 Dec | 🟨 all 6 pages render on the real results (18 Dec, tests in `tests/test_dashboard.py`); waits for `clean.csv`, `intent_predictions.csv` (Kaggle) and Habiba's `competitor_summary.csv` |
+| 8 | Report + slides: intent and RNN sections | 30 Dec | 🟨 report ✅ (18 Dec): `03_sentiment.md` §3.5.2, `05_intent.md`, `07_competitors_dashboard.md` §7.2, references; to do: §5.7 shares (after Kaggle), dashboard screenshots, slides |
+| 9 | Integration check | 30 Dec | ⬜ with Jana and Habiba once `competitor_summary.csv` exists |
+| 10 | Clean-clone run-through, demo script | 4 Jan | 🟨 demo script ✅ `docs/demo_script.md` (18 Dec); clean-clone test of `nada/finalize` (18 Dec); final run-through on 4 Jan after the last merges |
 
 ## Task details
 
